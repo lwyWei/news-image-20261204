@@ -39,7 +39,9 @@ def main():
     # The platform collects the outputs as another user, so the copy
     # must be readable by everyone, not just by whoever ran this program.
     os.chmod(target, 0o644)
-    print("wrote " + target)
+    # Report the size as well, so a silent short copy is easy to spot.
+    size = os.path.getsize(target)
+    print("wrote " + target + " (" + str(size) + " bytes)")
     return 0
 
 
